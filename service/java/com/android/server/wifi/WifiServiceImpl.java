@@ -6210,7 +6210,7 @@ public class WifiServiceImpl extends IWifiManager.Stub {
                             return;
                         }
                         String pkgName = uri.getSchemeSpecificPart();
-                        final UserHandle user = UserHandle.of(UserHandle.getUserId(uid));
+                        final UserHandle user = UserHandle.getUserHandleForUid(uid);
                         final Context userContext = context.createContextAsUser(user, 0);
                         PackageManager pm = userContext.getPackageManager();
                         PackageInfo packageInfo = null;
